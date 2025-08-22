@@ -333,6 +333,45 @@ const App = () => {
         </motion.div>
       </section>
 
+      {/* Contributions Section */}
+      <section className="py-20 px-4 bg-gray-50 relative overflow-hidden">
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-r from-gray-100/5 to-white/5"
+          animate={{
+            backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+          }}
+          transition={{ duration: 10, repeat: Infinity }}
+        />
+        
+        <div className="container mx-auto text-center relative z-10">
+          <motion.h2 
+            className="text-4xl lg:text-6xl font-bold mb-16 gradient-text"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            Contributions
+          </motion.h2>
+          
+          <motion.p 
+            className="text-xl text-gray-500 mb-12 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            Contributing to the developer community through open source projects and technical writing.
+          </motion.p>
+          
+          <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {contributions.map((contribution, index) => (
+              <ContributionCard key={contribution.title} contribution={contribution} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact Section */}
       <section className="py-32 px-4 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
         {/* Background Decoration */}
@@ -615,6 +654,66 @@ const ProjectCard = ({ project, index }) => {
   );
 };
 
+// Contribution Card Component
+const ContributionCard = ({ contribution, index }) => {
+  return (
+    <motion.div
+      className="relative overflow-hidden rounded-2xl bg-white shadow-sm border border-gray-100 p-6"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, delay: index * 0.1 }}
+      viewport={{ once: true }}
+      whileHover={{ 
+        scale: 1.02,
+        boxShadow: "0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04)",
+        transition: { type: "spring", stiffness: 800, damping: 15 }
+      }}
+      whileTap={{ scale: 0.98 }}
+    >
+      <div className="flex items-center gap-4 mb-4">
+        <div className="p-3 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl">
+          <contribution.icon className="w-8 h-8 text-blue-600" />
+        </div>
+        <div>
+          <h3 className="text-xl font-bold text-gray-800">
+            {contribution.title}
+          </h3>
+          <p className="text-sm text-gray-500">{contribution.type}</p>
+        </div>
+      </div>
+      
+      <p className="text-gray-600 mb-4 leading-relaxed">
+        {contribution.description}
+      </p>
+      
+      <div className="flex flex-wrap gap-2 mb-4">
+        {contribution.technologies.map((tech) => (
+          <span
+            key={tech}
+            className="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded-full"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+      
+      <div className="flex gap-4 mt-auto">
+        {contribution.url && (
+          <a
+            href={contribution.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-full border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
+          >
+            <span>View {contribution.type === 'Open Source' ? 'PR' : 'Article'}</span>
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        )}
+      </div>
+    </motion.div>
+  );
+};
+
 // Data
 const stats = [
   { value: "5+", label: "Projects" },
@@ -677,6 +776,25 @@ const projects = [
     imageUrl: contactXImage,
     liveDemoUrl: "https://pub.dev/packages/contactx",
     sourceUrl: "https://github.com/Asif-Faizal/ContactX"
+  },
+];
+
+const contributions = [
+  {
+    title: "/ping Command for BitChat",
+    type: "Open Source",
+    description: "Contributed a /ping command to BitChat, a Bluetooth mesh messaging app, to measure connection latency. This feature helps users monitor network performance and connection quality in real-time.",
+    technologies: ["Bluetooth", "Mesh Networking", "Latency Measurement", "Command System"],
+    icon: Zap,
+    url: "#" // Replace with actual PR URL
+  },
+  {
+    title: "Flutter Development Blogs",
+    type: "Technical Writing",
+    description: "Published comprehensive articles on Medium covering Flutter development best practices, state management, performance optimization, and advanced UI techniques.",
+    technologies: ["Flutter", "Dart", "Technical Writing", "Medium"],
+    icon: Library,
+    url: "#" // Replace with actual Medium profile URL
   },
 ];
 
