@@ -63,11 +63,11 @@ const App = () => {
 
   useEffect(() => {
     setIsLoaded(true);
-    
+
     const handleMouseMove = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
-    
+
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
@@ -86,7 +86,7 @@ const App = () => {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center px-4 bg-background overflow-hidden">
-                {/* Background Circle with Profile */}
+        {/* Background Circle with Profile */}
         <motion.div
           className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gray-200 rounded-full opacity-20 shadow-2xl overflow-hidden"
           initial={{ scale: 0, opacity: 0 }}
@@ -105,7 +105,7 @@ const App = () => {
             transition={{ duration: 3, ease: "easeOut", delay: 0.5 }}
           /> */}
         </motion.div>
-        
+
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center z-10">
           {/* Left side - Text content */}
           <motion.div
@@ -123,8 +123,8 @@ const App = () => {
               >
                 Hi, I'm
               </motion.div>
-              
-              <motion.h1 
+
+              <motion.h1
                 className="text-5xl lg:text-7xl font-bold gradient-text leading-none"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -148,7 +148,7 @@ const App = () => {
                 </motion.span>
               </motion.h1>
             </div>
-            
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -165,8 +165,8 @@ const App = () => {
                 transition={{ delay: 0.6, duration: 1 }}
               />
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               className="flex gap-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -200,7 +200,7 @@ const App = () => {
             </motion.div>
 
             {/* Floating stats */}
-            <motion.div 
+            <motion.div
               className="flex gap-8 pt-8"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -215,7 +215,7 @@ const App = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.8 + (index * 0.1), duration: 0.6 }}
                 >
-                  <motion.div 
+                  <motion.div
                     className="text-2xl font-bold gradient-text"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
@@ -241,7 +241,7 @@ const App = () => {
         </div>
 
         {/* Scroll indicator */}
-        <motion.div 
+        <motion.div
           className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
@@ -258,11 +258,11 @@ const App = () => {
 
       {/* Skills Section */}
       <section className="py-20 px-4 relative">
-        <motion.div 
+        <motion.div
           className="container mx-auto"
           style={{ y: y1 }}
         >
-          <motion.h2 
+          <motion.h2
             className="text-4xl lg:text-6xl font-bold text-center mb-16 gradient-text"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -271,7 +271,7 @@ const App = () => {
           >
             What Can I Do?
           </motion.h2>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {skills.map((skill, index) => (
               <SkillCard key={skill.name} skill={skill} index={index} />
@@ -289,9 +289,9 @@ const App = () => {
           }}
           transition={{ duration: 10, repeat: Infinity }}
         />
-        
+
         <div className="container mx-auto text-center">
-          <motion.h2 
+          <motion.h2
             className="text-5xl lg:text-7xl font-bold gradient-text leading-tight"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -300,8 +300,8 @@ const App = () => {
           >
             What Do I Know?
           </motion.h2>
-          
-          <motion.p 
+
+          <motion.p
             className="text-xl text-gray-500 mb-12 max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -310,18 +310,18 @@ const App = () => {
           >
             These are some of the technologies I have worked with.
           </motion.p>
-          
+
           <InteractiveDemo />
         </div>
       </section>
 
       {/* Projects Section */}
       <section className="py-20 px-4 bg-background">
-        <motion.div 
+        <motion.div
           className="container mx-auto flex flex-col items-center"
           style={{ y: y2 }}
         >
-          <motion.h2 
+          <motion.h2
             className="text-4xl lg:text-6xl font-bold mb-16 mt-24 gradient-text text-center mx-auto"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -330,7 +330,7 @@ const App = () => {
           >
             What have I built?
           </motion.h2>
-          
+
           <div className="grid lg:grid-cols-2 gap-6">
             {projects.map((project, index) => (
               <ProjectCard key={project.title} project={project} index={index} />
@@ -348,9 +348,9 @@ const App = () => {
           }}
           transition={{ duration: 10, repeat: Infinity }}
         />
-        
+
         <div className="container mx-auto text-center relative z-10">
-          <motion.h2 
+          <motion.h2
             className="text-4xl lg:text-6xl font-bold mb-16 gradient-text"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -359,8 +359,8 @@ const App = () => {
           >
             Contributions
           </motion.h2>
-          
-          <motion.p 
+
+          <motion.p
             className="text-xl text-gray-500 mb-12 max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -369,7 +369,7 @@ const App = () => {
           >
             Contributing to the developer community through open source projects and technical writing.
           </motion.p>
-          
+
           <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {contributions.map((contribution, index) => (
               <ContributionCard key={contribution.title} contribution={contribution} index={index} />
@@ -382,9 +382,9 @@ const App = () => {
       <section className="py-32 px-4 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
         {/* Background Decoration */}
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-gray-200 via-gray-400 to-gray-200"></div>
-        
+
         <div className="container mx-auto text-center relative z-10">
-          <motion.h2 
+          <motion.h2
             className="text-4xl lg:text-6xl font-bold mb-6 gradient-text"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -393,8 +393,8 @@ const App = () => {
           >
             Let's Work Together
           </motion.h2>
-          
-          <motion.p 
+
+          <motion.p
             className="text-lg text-gray-600 mb-16 max-w-xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -403,10 +403,10 @@ const App = () => {
           >
             Ready to bring your mobile app ideas to life? Drop me a message below or connect with me on social media.
           </motion.p>
-          
+
           <WhatsAppForm />
 
-          <motion.div 
+          <motion.div
             className="flex justify-center gap-8 mb-20"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -450,7 +450,7 @@ const App = () => {
                 © 2024 Mohammed Asif. All rights reserved.
               </p>
               <p className="text-gray-400 text-sm flex items-center gap-1">
-                Made with <span className="text-red-500">❤️</span> and lots of animations
+                Made with <span className="text-red-500">❤️</span> and lots of &lt;div&gt;
               </p>
             </div>
           </motion.div>
@@ -470,23 +470,23 @@ const IPhoneMockup = () => {
   ];
 
   return (
-    <motion.div 
+    <motion.div
       className="relative cursor-pointer"
-      whileHover={{ 
+      whileHover={{
         scale: 1.05,
         transition: { type: "spring", stiffness: 300, damping: 20 }
       }}
       whileTap={{ scale: 0.9999 }}
     >
-      <img 
-        src={iphone15Image} 
-        alt="iPhone 15" 
+      <img
+        src={iphone15Image}
+        alt="iPhone 15"
         className="w-96 h-auto object-contain"
         style={{
           filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.4)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25))'
         }}
       />
-      
+
       {/* Social Media Icons Overlay */}
       <div className="absolute top-16 left-8">
         <div className="grid grid-cols-4 gap-3 p-6">
@@ -501,7 +501,7 @@ const IPhoneMockup = () => {
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.1 + 0.5, type: "spring", stiffness: 200 }}
-              whileHover={{ 
+              whileHover={{
                 scale: 1.1,
                 transition: { duration: 0.2 }
               }}
@@ -562,7 +562,7 @@ const SkillCard = ({ skill, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       viewport={{ once: true }}
-      whileHover={{ 
+      whileHover={{
         scale: 1.05,
         boxShadow: "0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04)",
         transition: { type: "spring", stiffness: 800, damping: 15 }
@@ -574,11 +574,11 @@ const SkillCard = ({ skill, index }) => {
         </div>
         <h3 className="text-xl font-bold">{skill.name}</h3>
       </div>
-      
+
       <p className="text-gray-500 mb-4">
         {skill.description}
       </p>
-      
+
       <div className="space-y-2">
         {skill.technologies.map((tech) => (
           <div key={tech} className="flex items-center gap-2">
@@ -600,7 +600,7 @@ const ProjectCard = ({ project, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: index * 0.1 }}
       viewport={{ once: true }}
-      whileHover={{ 
+      whileHover={{
         scale: 1.02,
         boxShadow: "0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04)",
         transition: { type: "spring", stiffness: 800, damping: 15 }
@@ -611,7 +611,7 @@ const ProjectCard = ({ project, index }) => {
         <img src={project.imageUrl} alt={project.title} className="absolute inset-0 w-full h-full object-cover" />
         <h3 className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white text-xs font-bold py-1 px-3 rounded-full">{project.title}</h3>
       </div>
-      
+
       <div className="p-6">
         <p className="text-gray-800 mb-4 text-lg font-bold">
           {project.name}
@@ -619,7 +619,7 @@ const ProjectCard = ({ project, index }) => {
         <p className="text-gray-500 mb-4">
           {project.description}
         </p>
-        
+
         <div className="flex flex-wrap gap-2 mb-4">
           {project.technologies.map((tech) => (
             <span
@@ -630,7 +630,7 @@ const ProjectCard = ({ project, index }) => {
             </span>
           ))}
         </div>
-        
+
         <div className="flex gap-4 mt-auto">
           {project.liveDemoUrl && (
             <a
@@ -669,7 +669,7 @@ const ContributionCard = ({ contribution, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: index * 0.1 }}
       viewport={{ once: true }}
-      whileHover={{ 
+      whileHover={{
         scale: 1.02,
         boxShadow: "0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04)",
         transition: { type: "spring", stiffness: 800, damping: 15 }
@@ -691,7 +691,7 @@ const ContributionCard = ({ contribution, index }) => {
           </span>
         </div>
       </div>
-      
+
       <div className="p-6">
         <p className="text-gray-800 mb-4 text-lg font-bold">
           {contribution.title}
@@ -699,7 +699,7 @@ const ContributionCard = ({ contribution, index }) => {
         <p className="text-gray-500 mb-4">
           {contribution.description}
         </p>
-        
+
         <div className="flex flex-wrap gap-2 mb-4">
           {contribution.technologies.map((tech) => (
             <span
@@ -710,7 +710,7 @@ const ContributionCard = ({ contribution, index }) => {
             </span>
           ))}
         </div>
-        
+
         <div className="flex gap-4 mt-auto">
           {contribution.url && (
             <a
@@ -741,19 +741,19 @@ const skills = [
     name: "Mobile App Development",
     icon: Smartphone,
     description: "Building hughely scalable apps with beautiful UIs and smooth animations. I have worked on both Flutter and Native App Development.",
-    technologies: ["Flutter","Native App Development", "Swift", "Kotlin"]
+    technologies: ["Flutter", "Native App Development", "Swift", "Kotlin"]
   },
   {
     name: "Backend Integration",
     icon: Code,
     description: "Connecting mobile apps with robust backend services and APIs. I have integrated directly to payment gateways, banking APIs, and other third party services.",
-    technologies: ["REST APIs", "GraphQL", "Firebase", "gRPC","ISO8583"]
+    technologies: ["REST APIs", "GraphQL", "Firebase", "gRPC", "ISO8583"]
   },
   {
     name: "Backend Development",
     icon: Zap,
     description: "Creating robust backend services and APIs for mobile apps. I have worked on both REST, GraphQL and gRPC APIs",
-    technologies: ["Go", "MySQL", "MongoDB","Node.js"]
+    technologies: ["Go", "MySQL", "MongoDB", "Node.js"]
   }
 ];
 
@@ -787,7 +787,7 @@ const projects = [
     name: "ContactX",
     title: "Flutter Plugin",
     description: "ContactX is the fastest ever Flutter plugin designed to fetch contacts directly from the device. (Tested with 8000+ contacts with ~300ms Estimated Time Ranges)",
-    technologies: ["Flutter", "Plugin", "Android", "iOS","Integration Tests"],
+    technologies: ["Flutter", "Plugin", "Android", "iOS", "Integration Tests"],
     imageUrl: contactXImage,
     liveDemoUrl: "https://pub.dev/packages/contactx",
     sourceUrl: "https://github.com/Asif-Faizal/ContactX"
@@ -802,7 +802,7 @@ const contributions = [
     technologies: ["Bluetooth", "Mesh Networking", "Latency Measurement"],
     icon: bitchatIcon,
     imageUrl: bitchatImage,
-    url: "https://github.com/permissionlesstech/bitchat/pull/154" 
+    url: "https://github.com/permissionlesstech/bitchat/pull/154"
   },
   {
     title: "Flutter Development Blogs",
