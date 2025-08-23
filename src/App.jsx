@@ -8,6 +8,10 @@ import informedImage from './assets/informed.png';
 import iphone15Image from './assets/iphone15.png';
 import profileImage from './assets/profile.png';
 import contactXImage from './assets/contactx.png';
+import bitchatImage from './assets/bitchat.png';
+import mediumImage from './assets/medium.png';
+import bitchatIcon from './assets/bitchat-icon.png';
+import mediumIcon from './assets/medium-icon.png';
 import {
   SiFlutter,
   SiAndroid,
@@ -333,6 +337,45 @@ const App = () => {
         </motion.div>
       </section>
 
+      {/* Contributions Section */}
+      <section className="py-20 px-4 bg-gray-50 relative overflow-hidden">
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-r from-gray-100/5 to-white/5"
+          animate={{
+            backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+          }}
+          transition={{ duration: 10, repeat: Infinity }}
+        />
+        
+        <div className="container mx-auto text-center relative z-10">
+          <motion.h2 
+            className="text-4xl lg:text-6xl font-bold mb-16 gradient-text"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            Contributions
+          </motion.h2>
+          
+          <motion.p 
+            className="text-xl text-gray-500 mb-12 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            Contributing to the developer community through open source projects and technical writing.
+          </motion.p>
+          
+          <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {contributions.map((contribution, index) => (
+              <ContributionCard key={contribution.title} contribution={contribution} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact Section */}
       <section className="py-32 px-4 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
         {/* Background Decoration */}
@@ -615,6 +658,75 @@ const ProjectCard = ({ project, index }) => {
   );
 };
 
+// Contribution Card Component
+const ContributionCard = ({ contribution, index }) => {
+  return (
+    <motion.div
+      className="relative overflow-hidden rounded-2xl bg-white shadow-sm border border-gray-100"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, delay: index * 0.1 }}
+      viewport={{ once: true }}
+      whileHover={{ 
+        scale: 1.02,
+        boxShadow: "0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04)",
+        transition: { type: "spring", stiffness: 800, damping: 15 }
+      }}
+      whileTap={{ scale: 0.98 }}
+    >
+      <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
+        <img src={contribution.imageUrl} alt={contribution.title} className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute top-4 left-4 flex items-center gap-2">
+          <div className="p-2 bg-white/90 backdrop-blur-sm rounded-lg">
+            {typeof contribution.icon === 'string' ? (
+              <img src={contribution.icon} alt="icon" className="w-5 h-5" />
+            ) : (
+              <contribution.icon className="w-5 h-5 text-gray-700" />
+            )}
+          </div>
+          <span className="bg-black/50 backdrop-blur-sm text-white text-xs font-bold py-1 px-3 rounded-full">
+            {contribution.type}
+          </span>
+        </div>
+      </div>
+      
+      <div className="p-6">
+        <p className="text-gray-800 mb-4 text-lg font-bold">
+          {contribution.title}
+        </p>
+        <p className="text-gray-500 mb-4">
+          {contribution.description}
+        </p>
+        
+        <div className="flex flex-wrap gap-2 mb-4">
+          {contribution.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="text-xs font-semibold bg-gray-100 text-gray-700 px-2 py-1 rounded-full"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+        
+        <div className="flex gap-4 mt-auto">
+          {contribution.url && (
+            <a
+              href={contribution.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-black/5"
+            >
+              <span>View {contribution.type === 'Open Source' ? 'PR' : 'Article'}</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 // Data
 const stats = [
   { value: "5+", label: "Projects" },
@@ -677,6 +789,27 @@ const projects = [
     imageUrl: contactXImage,
     liveDemoUrl: "https://pub.dev/packages/contactx",
     sourceUrl: "https://github.com/Asif-Faizal/ContactX"
+  },
+];
+
+const contributions = [
+  {
+    title: "/ping Command for BitChat",
+    type: "Open Source",
+    description: "Contributed a /ping command to BitChat, a Bluetooth mesh messaging app, to measure connection latency. This feature helps users monitor network performance and connection quality in real-time.",
+    technologies: ["Bluetooth", "Mesh Networking", "Latency Measurement"],
+    icon: bitchatIcon,
+    imageUrl: bitchatImage,
+    url: "https://github.com/permissionlesstech/bitchat/pull/154" 
+  },
+  {
+    title: "Flutter Development Blogs",
+    type: "Technical Writing",
+    description: "Published comprehensive articles on every aspect of Flutter development on Medium covering Flutter development best practices, state management, performance optimization, and advanced UI techniques",
+    technologies: ["Flutter", "Dart", "Technical Writing", "Medium"],
+    icon: mediumIcon,
+    imageUrl: mediumImage,
+    url: "https://medium.com/@moh.asif"
   },
 ];
 
