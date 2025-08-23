@@ -21,8 +21,9 @@ import {
   SiGo,
   SiMysql,
   SiMongodb,
-  SiTypescript,
-  SiNodedotjs,
+  SiPostgresql,
+  SiSqlite,
+  SiRedis,
   SiDart,
   SiJetpackcompose,
   SiFirebase,
@@ -42,13 +43,14 @@ const technologies = [
   { name: 'Golang', icon: SiGo },
   { name: 'MySQL', icon: SiMysql },
   { name: 'MongoDB', icon: SiMongodb },
+  { name: 'PostgreSQL', icon: SiPostgresql },
+  { name: 'SQLite', icon: SiSqlite },
+  { name: 'Redis', icon: SiRedis },
   { name: 'gRPC', icon: Code },
   { name: 'ISO8583', icon: Globe },
-  { name: 'Typescript', icon: SiTypescript },
-  { name: 'Node.js', icon: SiNodedotjs },
   { name: 'Firebase', icon: SiFirebase },
-  // { name: 'Docker', icon: SiDocker },
-  // { name: 'Kubernetes', icon: SiKubernetes },
+  { name: 'Docker', icon: SiDocker },
+  { name: 'Kubernetes', icon: SiKubernetes },
 ];
 
 const App = () => {
@@ -519,9 +521,9 @@ const InteractiveDemo = () => {
   const [activeDemo] = useState(0);
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-6xl mx-auto">
       <motion.div
-        className="grid grid-cols-3 md:grid-cols-6 gap-4"
+        className="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-6 xl:grid-cols-9 gap-6"
         key={activeDemo}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
