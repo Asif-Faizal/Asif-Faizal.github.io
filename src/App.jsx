@@ -359,18 +359,8 @@ const App = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            Contributions
+            Community Contributions
           </motion.h2>
-
-          <motion.p
-            className="text-xl text-gray-500 mb-12 max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            Contributing to the developer community through open source projects and technical writing.
-          </motion.p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-9xl mx-auto">
             {contributions.map((contribution, index) => (
@@ -612,6 +602,13 @@ const ProjectCard = ({ project, index }) => {
       <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
         <img src={project.imageUrl} alt={project.title} className="absolute inset-0 w-full h-full object-cover" />
         <h3 className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white text-xs font-bold py-1 px-3 rounded-full">{project.title}</h3>
+        {project.status && (
+          <div className={`absolute top-12 right-4 backdrop-blur-sm text-white text-xs font-bold py-1 px-3 rounded-full ${
+            project.status === "Under Development" ? "bg-orange-500/90" : "bg-green-500/90"
+          }`}>
+            {project.status}
+          </div>
+        )}
       </div>
 
       <div className="p-6">
@@ -622,11 +619,11 @@ const ProjectCard = ({ project, index }) => {
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-3 mb-4">
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="text-xs font-semibold bg-gray-100 text-gray-700 px-2 py-1 rounded-full"
+              className="text-sm font-bold px-3 py-2 rounded-full border bg-gray-600 text-white border-gray-900 transition-all duration-200 hover:scale-105 hover:shadow-md hover:bg-gray-800"
             >
               {tech}
             </span>
@@ -713,11 +710,11 @@ const ContributionCard = ({ contribution, index }) => {
           {contribution.description}
         </p>
 
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-3 mb-4">
           {contribution.technologies.map((tech) => (
             <span
               key={tech}
-              className="text-xs font-semibold bg-gray-100 text-gray-700 px-2 py-1 rounded-full"
+              className="text-sm font-bold px-3 py-2 rounded-full border bg-gray-600 text-white border-gray-900 transition-all duration-200 hover:scale-105 hover:shadow-md hover:bg-gray-800"
             >
               {tech}
             </span>
@@ -795,19 +792,21 @@ const skills = [
 const projects = [
   {
     name: "Versace",
-    title: "Full Stack E-Commerce App",
-    description: "Full fledged Ecommerce Application with product and order managment with payment integration. The backend is built with Golang and handles microservices like payment, order, product, user, etc.",
+    title: "Full-Stack E-Commerce App",
+    description: "Full fledged Ecommerce Application with product and order managment with payment integration. The backend is built with Golang and handles microservices like payment, order, product, user, etc. Currently under development.",
     technologies: ["Flutter", "Push Notifications", "Go", "MySQL"],
     imageUrl: versaceImage,
-    sourceUrl: "https://github.com/Asif-Faizal/Versace"
+    sourceUrl: "https://github.com/Asif-Faizal/Versace",
+    status: "Under Development"
   },
   {
     name: "Social Circle",
-    title: "Messaging App",
+    title: "Full-Stack Messaging App",
     description: "Real-time chat application powered by gRPC, Node.js, and MongoDB on the backend, with a Flutter. It features user authentication, real-time messaging and chat history retrieval using Protocol Buffers.",
     technologies: ["Flutter", "Node.js", "gRPC", "MongoDB"],
     imageUrl: socialCircleImage,
-    sourceUrl: "https://github.com/Asif-Faizal/Social-Circle"
+    sourceUrl: "https://github.com/Asif-Faizal/Social-Circle",
+    status: "Completed"
   },
   {
     name: "Informed",
@@ -816,7 +815,8 @@ const projects = [
     technologies: ["Flutter", "TDD", "Clean Architecture"],
     imageUrl: informedImage,
     liveDemoUrl: "https://github.com/Asif-Faizal/Informed/tree/main/release",
-    sourceUrl: "https://github.com/Asif-Faizal/Informed"
+    sourceUrl: "https://github.com/Asif-Faizal/Informed",
+    status: "Completed"
   },
   {
     name: "ContactX",
@@ -825,7 +825,8 @@ const projects = [
     technologies: ["Flutter", "Plugin", "Android", "iOS", "Integration Tests"],
     imageUrl: contactXImage,
     pubDevUrl: "https://pub.dev/packages/contactx",
-    sourceUrl: "https://github.com/Asif-Faizal/ContactX"
+    sourceUrl: "https://github.com/Asif-Faizal/ContactX",
+    status: "Completed"
   },
 ];
 
