@@ -8,6 +8,8 @@ import informedImage from './assets/informed.png';
 import iphone15Image from './assets/iphone15.png';
 import profileImage from './assets/profile.png';
 import contactXImage from './assets/contactx.png';
+import bitchatImage from './assets/bitchat.png';
+import mediumImage from './assets/medium.png';
 import {
   SiFlutter,
   SiAndroid,
@@ -658,7 +660,7 @@ const ProjectCard = ({ project, index }) => {
 const ContributionCard = ({ contribution, index }) => {
   return (
     <motion.div
-      className="relative overflow-hidden rounded-2xl bg-white shadow-sm border border-gray-100 p-6"
+      className="relative overflow-hidden rounded-2xl bg-white shadow-sm border border-gray-100"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: index * 0.1 }}
@@ -670,45 +672,50 @@ const ContributionCard = ({ contribution, index }) => {
       }}
       whileTap={{ scale: 0.98 }}
     >
-      <div className="flex items-center gap-4 mb-4">
-        <div className="p-3 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl">
-          <contribution.icon className="w-8 h-8 text-blue-600" />
-        </div>
-        <div>
-          <h3 className="text-xl font-bold text-gray-800">
-            {contribution.title}
-          </h3>
-          <p className="text-sm text-gray-500">{contribution.type}</p>
-        </div>
-      </div>
-      
-      <p className="text-gray-600 mb-4 leading-relaxed">
-        {contribution.description}
-      </p>
-      
-      <div className="flex flex-wrap gap-2 mb-4">
-        {contribution.technologies.map((tech) => (
-          <span
-            key={tech}
-            className="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded-full"
-          >
-            {tech}
+      <div className="aspect-video bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
+        <img src={contribution.imageUrl} alt={contribution.title} className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute top-4 left-4 flex items-center gap-2">
+          <div className="p-2 bg-white/90 backdrop-blur-sm rounded-lg">
+            <contribution.icon className="w-5 h-5 text-gray-700" />
+          </div>
+          <span className="bg-black/50 backdrop-blur-sm text-white text-xs font-bold py-1 px-3 rounded-full">
+            {contribution.type}
           </span>
-        ))}
+        </div>
       </div>
       
-      <div className="flex gap-4 mt-auto">
-        {contribution.url && (
-          <a
-            href={contribution.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-full border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
-          >
-            <span>View {contribution.type === 'Open Source' ? 'PR' : 'Article'}</span>
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        )}
+      <div className="p-6">
+        <p className="text-gray-800 mb-4 text-lg font-bold">
+          {contribution.title}
+        </p>
+        <p className="text-gray-500 mb-4">
+          {contribution.description}
+        </p>
+        
+        <div className="flex flex-wrap gap-2 mb-4">
+          {contribution.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="text-xs font-semibold bg-gray-100 text-gray-700 px-2 py-1 rounded-full"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+        
+        <div className="flex gap-4 mt-auto">
+          {contribution.url && (
+            <a
+              href={contribution.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-black/5"
+            >
+              <span>View {contribution.type === 'Open Source' ? 'PR' : 'Article'}</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
+        </div>
       </div>
     </motion.div>
   );
@@ -786,6 +793,7 @@ const contributions = [
     description: "Contributed a /ping command to BitChat, a Bluetooth mesh messaging app, to measure connection latency. This feature helps users monitor network performance and connection quality in real-time.",
     technologies: ["Bluetooth", "Mesh Networking", "Latency Measurement", "Command System"],
     icon: Zap,
+    imageUrl: bitchatImage,
     url: "#" // Replace with actual PR URL
   },
   {
@@ -794,6 +802,7 @@ const contributions = [
     description: "Published comprehensive articles on Medium covering Flutter development best practices, state management, performance optimization, and advanced UI techniques.",
     technologies: ["Flutter", "Dart", "Technical Writing", "Medium"],
     icon: Library,
+    imageUrl: mediumImage,
     url: "#" // Replace with actual Medium profile URL
   },
 ];
