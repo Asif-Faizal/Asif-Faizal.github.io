@@ -12,6 +12,8 @@ import bitchatImage from './assets/bitchat.png';
 import mediumImage from './assets/medium.png';
 import bitchatIcon from './assets/bitchat-icon.png';
 import mediumIcon from './assets/medium-icon.png';
+import dotDashImage from './assets/dot-dash.png';
+import pubDevIcon from './assets/pub.dev.png';
 import {
   SiFlutter,
   SiAndroid,
@@ -370,7 +372,7 @@ const App = () => {
             Contributing to the developer community through open source projects and technical writing.
           </motion.p>
 
-          <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-9xl mx-auto">
             {contributions.map((contribution, index) => (
               <ContributionCard key={contribution.title} contribution={contribution} index={index} />
             ))}
@@ -632,6 +634,17 @@ const ProjectCard = ({ project, index }) => {
         </div>
 
         <div className="flex gap-4 mt-auto">
+          {project.pubDevUrl && (
+            <a
+              href={project.pubDevUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-black/5"
+            >
+              <span>pub.dev</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
           {project.liveDemoUrl && (
             <a
               href={project.liveDemoUrl}
@@ -719,7 +732,29 @@ const ContributionCard = ({ contribution, index }) => {
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-black/5"
             >
-              <span>View {contribution.type === 'Open Source' ? 'PR' : 'Article'}</span>
+              <span>View PR</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
+          {contribution.sourceUrl && (
+            <a
+              href={contribution.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-black/5"
+            >
+              <span>View Source</span>
+              <Code className="h-4 w-4" />
+            </a>
+          )}
+          {contribution.pubDevUrl && (
+            <a
+              href={contribution.pubDevUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-black/5"
+            >
+              <span>pub.dev</span>
               <ExternalLink className="h-4 w-4" />
             </a>
           )}
@@ -789,7 +824,7 @@ const projects = [
     description: "ContactX is the fastest ever Flutter plugin designed to fetch contacts directly from the device. (Tested with 8000+ contacts with ~300ms Estimated Time Ranges)",
     technologies: ["Flutter", "Plugin", "Android", "iOS", "Integration Tests"],
     imageUrl: contactXImage,
-    liveDemoUrl: "https://pub.dev/packages/contactx",
+    pubDevUrl: "https://pub.dev/packages/contactx",
     sourceUrl: "https://github.com/Asif-Faizal/ContactX"
   },
 ];
@@ -799,10 +834,22 @@ const contributions = [
     title: "/ping Command for BitChat",
     type: "Open Source",
     description: "Contributed a /ping command to BitChat, a Bluetooth mesh messaging app, to measure connection latency. This feature helps users monitor network performance and connection quality in real-time.",
-    technologies: ["Bluetooth", "Mesh Networking", "Latency Measurement"],
+    technologies: ["Bluetooth", "Mesh Networking", "Latency"],
     icon: bitchatIcon,
     imageUrl: bitchatImage,
-    url: "https://github.com/permissionlesstech/bitchat/pull/154"
+    url: "https://github.com/permissionlesstech/bitchat/pull/154",
+    sourceUrl: "https://github.com/permissionlesstech/bitchat"
+  },
+  {
+    title: "Added Dot-Dash-Dot Border Pattern",
+    type: "Package",
+    description: "Enhanced the Flutter Dotted Border package by introducing a new border pattern type system, including the classic dot-dash-dot pattern with full backward compatibility with the existing border patterns.",
+    technologies: ["Flutter", "Dart", "Package", "Custom Painter"],
+    icon: pubDevIcon,
+    imageUrl: dotDashImage,
+    url: "https://github.com/ajilo297/Flutter-Dotted-Border/pull/54",
+    sourceUrl: "https://github.com/ajilo297/Flutter-Dotted-Border",
+    pubDevUrl: "https://pub.dev/packages/dotted_border"
   },
   {
     title: "Flutter Development Blogs",
