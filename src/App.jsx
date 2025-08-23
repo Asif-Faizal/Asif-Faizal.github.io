@@ -760,7 +760,7 @@ const ExperimentCard = ({ experiment, index }) => {
               href={experiment.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-gray-700 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-sm font-semibold text-gray-800 transition-colors hover:bg-black/5"
             >
               <span>View Source</span>
               <Code className="h-4 w-4" />
@@ -973,7 +973,7 @@ const experiments = [
     technologies: ["C++", "Data Structures", "Algorithms", "Memory Management"],
     icon: Code,
     status: "Experimental",
-    sourceUrl: "#" // Replace with actual repository URL
+    sourceUrl: "https://github.com/Asif-Faizal/BigOCcasion"
   },
   {
     name: "Httpocalypse",
@@ -982,7 +982,7 @@ const experiments = [
     technologies: ["Go", "HTTP/1.1", "TCP", "Network Programming"],
     icon: Globe,
     status: "Experimental",
-    sourceUrl: "#" // Replace with actual repository URL
+    sourceUrl: "https://github.com/Asif-Faizal/Httpocalypse"
   },
 ];
 
