@@ -294,7 +294,7 @@ const App = () => {
 
         <div className="container mx-auto text-center">
           <motion.h2
-            className="text-5xl lg:text-7xl font-bold gradient-text leading-tight"
+            className="text-4xl lg:text-6xl font-bold gradient-text leading-tight"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -359,12 +359,51 @@ const App = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            Community Contributions
+            What Have I Contributed?
           </motion.h2>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-9xl mx-auto">
             {contributions.map((contribution, index) => (
               <ContributionCard key={contribution.title} contribution={contribution} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Experiments Section */}
+      <section className="py-20 px-4 bg-gray-50 relative overflow-hidden">
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-r from-gray-100/5 to-white/5"
+          animate={{
+            backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+          }}
+          transition={{ duration: 10, repeat: Infinity }}
+        />
+        
+        <div className="container mx-auto relative z-10">
+          <motion.h2 
+            className="text-4xl lg:text-6xl font-bold mb-16 gradient-text text-center"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            What Have I Experimented On?
+          </motion.h2>
+          
+          <motion.p 
+            className="text-xl text-gray-500 mb-12 max-w-2xl mx-auto text-center"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            Exploring new technologies and pushing boundaries with experimental projects.
+          </motion.p>
+          
+          <div className="space-y-6">
+            {experiments.map((experiment, index) => (
+              <ExperimentCard key={experiment.title} experiment={experiment} index={index} />
             ))}
           </div>
         </div>
@@ -383,7 +422,7 @@ const App = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            Let's Work Together
+            How Can We Work Together?
           </motion.h2>
 
           <motion.p
@@ -670,6 +709,69 @@ const ProjectCard = ({ project, index }) => {
   );
 };
 
+// Experiment Card Component
+const ExperimentCard = ({ experiment, index }) => {
+  return (
+    <motion.div
+      className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, delay: index * 0.1 }}
+      viewport={{ once: true }}
+      whileHover={{ 
+        scale: 1.02,
+        boxShadow: "0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04)",
+        transition: { type: "spring", stiffness: 800, damping: 15 }
+      }}
+      whileTap={{ scale: 0.98 }}
+    >
+      <div className="flex items-start gap-4">
+        <div className="p-3 bg-gray-100 rounded-xl">
+          <experiment.icon className="w-8 h-8 text-gray-600" />
+        </div>
+        
+        <div className="flex-1">
+          <div className="flex items-center gap-2 mb-2">
+            <h3 className="text-lg font-bold text-gray-800">
+              {experiment.name}
+            </h3>
+            <span className="bg-gray-500/90 text-white text-xs font-bold py-1 px-2 rounded-full">
+              {experiment.status}
+            </span>
+          </div>
+          
+          <p className="text-gray-600 mb-4 text-sm leading-relaxed">
+            {experiment.description}
+          </p>
+          
+          <div className="flex flex-wrap gap-2 mb-4">
+            {experiment.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="text-xs font-semibold px-2 py-1 rounded-full bg-gray-100 text-gray-700"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+          
+          {experiment.sourceUrl && (
+            <a
+              href={experiment.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-gray-700 transition-colors"
+            >
+              <span>View Source</span>
+              <Code className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 // Contribution Card Component
 const ContributionCard = ({ contribution, index }) => {
   return (
@@ -860,6 +962,27 @@ const contributions = [
     icon: mediumIcon,
     imageUrl: mediumImage,
     url: "https://medium.com/@moh.asif"
+  },
+];
+
+const experiments = [
+  {
+    name: "BigOCcasion",
+    title: "Data Structures & Algorithms",
+    description: "A once-in-a-lifetime BigOCcasion to master Data Structures and Algorithms in C++, one pointer and segfault at a time. Welcome to the complexity party.",
+    technologies: ["C++", "Data Structures", "Algorithms", "Memory Management"],
+    icon: Code,
+    status: "Experimental",
+    sourceUrl: "#" // Replace with actual repository URL
+  },
+  {
+    name: "Httpocalypse",
+    title: "HTTP/1.1 Parser & Server",
+    description: "An educational HTTP/1.1 parser and server built from scratch in Go, focusing on core protocol mechanics by handling TCP connections, parsing requests, and crafting responses without high-level libraries. A hands-on way to learn web transport fundamentals while creating a functional server.",
+    technologies: ["Go", "HTTP/1.1", "TCP", "Network Programming"],
+    icon: Globe,
+    status: "Experimental",
+    sourceUrl: "#" // Replace with actual repository URL
   },
 ];
 
