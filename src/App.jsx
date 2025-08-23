@@ -10,6 +10,8 @@ import profileImage from './assets/profile.png';
 import contactXImage from './assets/contactx.png';
 import bitchatImage from './assets/bitchat.png';
 import mediumImage from './assets/medium.png';
+import bitchatIcon from './assets/bitchat-icon.png';
+import mediumIcon from './assets/medium-icon.png';
 import {
   SiFlutter,
   SiAndroid,
@@ -676,7 +678,11 @@ const ContributionCard = ({ contribution, index }) => {
         <img src={contribution.imageUrl} alt={contribution.title} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute top-4 left-4 flex items-center gap-2">
           <div className="p-2 bg-white/90 backdrop-blur-sm rounded-lg">
-            <contribution.icon className="w-5 h-5 text-gray-700" />
+            {typeof contribution.icon === 'string' ? (
+              <img src={contribution.icon} alt="icon" className="w-5 h-5" />
+            ) : (
+              <contribution.icon className="w-5 h-5 text-gray-700" />
+            )}
           </div>
           <span className="bg-black/50 backdrop-blur-sm text-white text-xs font-bold py-1 px-3 rounded-full">
             {contribution.type}
@@ -791,19 +797,19 @@ const contributions = [
     title: "/ping Command for BitChat",
     type: "Open Source",
     description: "Contributed a /ping command to BitChat, a Bluetooth mesh messaging app, to measure connection latency. This feature helps users monitor network performance and connection quality in real-time.",
-    technologies: ["Bluetooth", "Mesh Networking", "Latency Measurement", "Command System"],
-    icon: Zap,
+    technologies: ["Bluetooth", "Mesh Networking", "Latency Measurement"],
+    icon: bitchatIcon,
     imageUrl: bitchatImage,
-    url: "#" // Replace with actual PR URL
+    url: "https://github.com/permissionlesstech/bitchat/pull/154" 
   },
   {
     title: "Flutter Development Blogs",
     type: "Technical Writing",
-    description: "Published comprehensive articles on Medium covering Flutter development best practices, state management, performance optimization, and advanced UI techniques.",
+    description: "Published comprehensive articles on every aspect of Flutter development on Medium covering Flutter development best practices, state management, performance optimization, and advanced UI techniques",
     technologies: ["Flutter", "Dart", "Technical Writing", "Medium"],
-    icon: Library,
+    icon: mediumIcon,
     imageUrl: mediumImage,
-    url: "#" // Replace with actual Medium profile URL
+    url: "https://medium.com/@moh.asif"
   },
 ];
 
